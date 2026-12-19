@@ -13,7 +13,7 @@
     "custom/idle-indicator",
     "tray",
     "custom/separator",
-    "ext/workspaces"
+    "mango/workspaces"
   ],
   "modules-center": [
     "custom/mpris"
@@ -24,6 +24,8 @@
   "group/right": {
     "orientation": "inherit",
     "modules": [ 
+    "mango/language",
+    "custom/separator",
     "backlight",
     "bluetooth",
     "network",
@@ -33,11 +35,18 @@
     ]
   },
 
-  "hyprland/workspaces": {
+  "mango/workspaces": {
     "on-click": "activate",
     "cursor": true,
     "format": "{icon}"
 },
+  "mango/language": {
+    "format": "{short}",
+    "format-en": "en",
+    "format-tr": "tr",
+    "on-click": "mmsg dispatch switch_keyboard_layout",
+    "cursor": true
+  },
 "custom/separator": {
     "format": "|", 
     "tooltip": false
@@ -63,7 +72,7 @@
   "memory": {
     "interval": 2,
     "format": "<span size='9pt'></span> {icon} {used:0.1f}G",
-    "on-click": "mmsg dispatch spawn,kitty 'nmtui'",
+    "on-click": "foot bpytop",
       "format-icons": [
       "<span size='8pt'>━</span>",
       "<span size='8pt'>■</span>",
@@ -105,7 +114,7 @@
     "tooltip-format-disconnected": "Disconnected",
     "interval": 3,
     "spacing": 1,
-    "on-click": "hyprctl dispatch 'hl.dsp.exec_cmd(\"[float] kitty nmtui\")'"
+    "on-click": "foot nmtui"
   },
   "battery": {
     "format": "{icon} {capacity}%",
@@ -144,7 +153,7 @@
     "tooltip-format-discharging": "{timeTo}",
     "tooltip-format-charging": "{timeTo}",
     "interval": 5,
-    "on-click": "walker -m menus:power-profiles",
+    "on-click": "profile=$(printf 'performance\\nbalanced\\npower-saver' | rofi -dmenu -i -p 'Power profile'); [ -z \"$profile\" ] || powerprofilesctl set \"$profile\"",
     "states": {
       "warning": 20,
       "critical": 10
@@ -156,7 +165,7 @@
     "format-disabled": "󰂲 {status}",
     "format-connected": "󰂱 {num_connections}",
     "tooltip-format": "Devices connected: {num_connections}",
-    "on-click": "walker -m bluetooth" // walker bluethooth
+    "on-click": "blueman-manager"
   },
   "pulseaudio": {
     "format": "{icon} {volume}%",
@@ -195,10 +204,4 @@
 		"on-click": "playerctl play-pause",
         "tooltip": false
 	},
-  "custom/screenrecording-indicator": {
-    "on-click": "omarchy-capture-screenrecording",
-    "exec": "$OMARCHY_PATH/default/waybar/indicators/screen-recording.sh",
-    "signal": 8,
-    "return-type": "json"
-  },
 }

@@ -79,7 +79,7 @@ button:hover {
   background-color: @background;
   margin: 2px;
   padding: 0px;
-  border-radius: 3px;
+  border-radius: 1px;
 }
 
 #workspaces button {
