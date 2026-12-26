@@ -1,0 +1,10 @@
+[Unit]
+Description=SpoofDPI Deep Packet Inspection Bypass
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/spoofdpi --no-tui --dns-mode https --desync-tls-split-mode chunk:1 --desync-tls-fake-preflight 3 --listen-addr 127.0.0.1:9090
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
